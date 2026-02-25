@@ -116,6 +116,6 @@ public class UserPreferences {
     }
 
     public String getConfig_path() {
-        return String.valueOf(config_path);
+        return config_path.toString();
     }
 }

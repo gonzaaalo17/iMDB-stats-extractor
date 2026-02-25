@@ -12,10 +12,10 @@ public class Main {
         UserPreferences config = new UserPreferences();
         try {
             config.setInputOutputPaths();
-            String path = config.getInput_path();
+            String input_path = config.getInput_path();
 
             // Reads input path from user preferences file
-            MovieCSVReader reader = new MovieCSVReader(path);
+            MovieCSVReader reader = new MovieCSVReader(input_path);
             ArrayList<Movie> data = reader.parseMovieCSV();
 
             // Random test
