@@ -47,7 +47,7 @@ public class MovieCSVReader {
 
         ArrayList<Movie> data = new ArrayList<>();
 
-        // Opens and closes reader after finishing
+        // Try-with-resources opens and closes reader after finishing
         try (Reader in = new FileReader(input_path)) {
             CSVFormat csvFormat = CSVFormat.DEFAULT.builder()
                     .setHeader()
