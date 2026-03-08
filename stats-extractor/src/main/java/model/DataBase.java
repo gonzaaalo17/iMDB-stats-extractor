@@ -34,11 +34,11 @@ public class DataBase {
     }
 
     public static Statistic totalMovies(){
-        return statManager("total movies",STR."\{movies.size()}");
+        return statManager("Total movies",String.valueOf(movies.size()));
     }
 
     public static Statistic averageRunTime(){
-        return statManager("average RunTime",STR."\{(movies.stream().mapToInt(Movie::runtime).average().orElse(0))} min");
+        return statManager("Average RunTime", movies.stream().mapToInt(Movie::runtime).average().orElse(0) + " min");
     }
 
     // The following classes have been programmed to ensure that not only
@@ -49,16 +49,16 @@ public class DataBase {
                 .flatMap(m -> m.stars().stream())
                 .collect(Collectors.groupingBy(s -> s, Collectors.counting()));
 
-        String value = STR."\{counts
+        String value = counts
                 .entrySet()
                 .stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
                 .skip(index - 1)
                 .map(Map.Entry::getKey)
                 .findFirst()
-                .orElse("Sconosciuto")}";
+                .orElse("Sconosciuto");
 
-        return statManager(STR."#\{index} Most present actor/actress}",value);
+        return statManager("Most present actor/actress", value);
     }
 
     public static Statistic getProductiveYear(int index){
@@ -66,32 +66,32 @@ public class DataBase {
                 .map(Movie::released_Year)
                 .collect(Collectors.groupingBy(s -> s, Collectors.counting()));
 
-        String value = STR."\{counts
+        String value = counts
                 .entrySet()
                 .stream()
                 .sorted(Map.Entry.<Integer, Long>comparingByValue().reversed())
                 .skip(index - 1)
-                .map(entry -> STR."\{entry.getKey()}")
+                .map(entry -> String.valueOf(entry.getKey()))
                 .findFirst()
-                .orElse("Sconosciuto")}";
+                .orElse("Sconosciuto");
 
-        return statManager(STR."#\{index} Most productive year}",value);
+        return statManager("Most productive year", value);
     }
 
     public static Statistic getDirector(int index){
         Map<String, Double> counts = movies.stream()
                 .collect(Collectors.groupingBy(Movie::director, Collectors.averagingDouble(Movie::IMDB_Rating)));
 
-        String value = STR."\{counts
+        String value = counts
                 .entrySet()
                 .stream()
                 .sorted(Map.Entry.<String, Double>comparingByValue().reversed())
                 .skip(index - 1)
                 .map(Map.Entry::getKey)
                 .findFirst()
-                .orElse("Sconosciuto")}";
+                .orElse("Sconosciuto");
 
-        return statManager(STR."#\{index} greatest director}",value);
+        return statManager("Greatest director", value);
     }
 
     // method that create a Statistic objet adding it to the results List

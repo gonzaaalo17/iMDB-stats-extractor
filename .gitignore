@@ -1,3 +1,7 @@
+# some dirs
+out
+target
+
 # Compiled class file
 *.class
 

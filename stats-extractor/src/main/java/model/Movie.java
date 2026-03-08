@@ -1,19 +1,17 @@
 package model;
 
-import org.apache.commons.csv.CSVRecord;
-
 import java.util.List;
 
 public record Movie (String seriesTitle, int released_Year, int runtime, double IMDB_Rating, String director, List<String> stars){
         // this factory method permits creating a Movie object starting from the record
-        public static Movie createFromCsv(CSVRecord record){
+        public static Movie createFromCsv(List<Object> record){
             return new Movie(
-                    record.get("Series_Title").trim(),
-                    Tools.safeParseInt(record.get("Released_Year").trim()),
-                    Tools.safeParseInt(record.get("Runtime").replace(" min", "").trim()),
-                    Tools.safeParseFloat(record.get("IMDB_Rating").trim()),
-                    record.get("Director"),
-                    List.of(record.get("Star1").trim(),record.get("Star2").trim(),record.get("Star3").trim(),record.get("Star4").trim())
+                    (String) record.get(0),                 // seriesTitle
+                    (Integer) record.get(1),                // released_Year
+                    (Integer) record.get(2),                // runtime
+                    ((Float) record.get(3)).doubleValue(),  // rating comes as Float
+                    (String) record.get(4),                 // director
+                    (List<String>) record.get(5)            // stars
             );
         }
 }

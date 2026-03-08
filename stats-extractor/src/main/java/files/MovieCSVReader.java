@@ -28,7 +28,7 @@ public class MovieCSVReader {
         };
     }
 
-    public List<Movie> parseMovieCSV() throws IOException {
+    public List<Movie> parseMovieCSV() throws IOException, MissingColumnException {
         /*
         * This function returns a list of Movie classes for an easy use on stats calc.
         * Movie class includes all possible fields in CSV file with their correct data type and corresponding getter methods.
@@ -50,23 +50,13 @@ public class MovieCSVReader {
             // reading all the headers to make sure that the importants ones are in there
             CSVParser reader = csvFormat.parse(in);
             List<String> allHeaders = reader.getHeaderNames();
-
-            // checking all the important headers are present
-            // using lambda switch permits us to ,eventually in the Future, add special checkings
-            // for composed attributes (like "Stars")
-            for(String header : this.importantHeaders){
-                boolean check = switch (header){
-                    case "Stars" -> allHeaders.containsAll(List.of("Star1", "Star2", "Star3", "Star4"));
-                    default -> allHeaders.contains(header);
-                };
-
-                if(!check)
-                    throw new IOException(); // TODO: crea un eccezione personalizzata per questa eccezione
-            }
+            CSVValidator validator = new CSVValidator(allHeaders, this.importantHeaders);
+            validator.validateColumns();
 
             // Iterates through records and fills class movie
             for (CSVRecord record : reader) {
-                data.add(Movie.createFromCsv(record)); // Adds object to Movie list
+                List<Object> saneRecord = validator.checkSanity(record);
+                data.add(Movie.createFromCsv(saneRecord)); // Adds object to Movie list
             }
         }
 

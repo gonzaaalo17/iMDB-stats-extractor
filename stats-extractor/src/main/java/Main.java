@@ -1,12 +1,12 @@
+import files.MissingColumnException;
 import files.MovieCSVReader;
+import files.MovieCSVWriter;
 import model.DataBase;
-import model.Movie;
 import files.UserPreferences;
 import model.Statistic;
 
-import javax.xml.crypto.Data;
 import java.io.IOException;
-import java.util.ArrayList;
+import java.util.Set;
 
 
 public class Main {
@@ -17,6 +17,7 @@ public class Main {
 
             config.setInputOutputPaths();
             String input_path = config.getInput_path();
+            String output_path = config.getOutput_path();
 
             // Reads input path from user preferences file
             MovieCSVReader reader = new MovieCSVReader(input_path);
@@ -29,14 +30,22 @@ public class Main {
             DataBase.getProductiveYear(10);
             DataBase.getDirector(10);
 
-            DataBase.exportResults().forEach(movie-> System.out.println(STR."\{movie.description()}:\{movie.value()}"));
+            // Gets stats
+            Set<Statistic> stats = DataBase.exportResults();
 
+            // Writes stats on output file located in output_path from user preferences file
+            MovieCSVWriter writer = new MovieCSVWriter(output_path, stats);
+            writer.writeStats();
 
-
-        //IO Exception handles exceptions like FileNotFoundException
+        // IO Exception handles exceptions like FileNotFoundException
         } catch (IOException e) {
             System.out.println("I/O error occurred: " + e.getMessage());
             System.out.println("Check user-preferences file at: " + config.getConfig_path());
+
+        // There is a missing column for calculating a statistic.
+        } catch (MissingColumnException e) {
+            System.out.println(e.getMessage());
+            System.out.println("Statistics cannot be computed. Review input file.");
         }
     }
 }
