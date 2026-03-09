@@ -1,7 +1,9 @@
 package files;
 
+import model.Movie;
 import org.apache.commons.csv.CSVRecord;
 
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 
@@ -43,7 +45,7 @@ public class CSVValidator {
         }
     }
 
-    public List<Object> checkSanity(CSVRecord record) {
+    public Movie checkSanity(CSVRecord record) {
         /*
         * This function takes each CSV record and ensures the date is the correct data type.
         * Also performs some additional checks that ensure consistency of data.
@@ -57,36 +59,33 @@ public class CSVValidator {
         int year = safeParseInt(record.get("Released_Year").trim());
         int runtime = safeParseInt(record.get("Runtime").replace(" min", "").trim());
         float rating = safeParseFloat(record.get("IMDB_Rating").trim());
+        String title = record.get("Series_Title").trim();
+        String director = record.get("Director").trim();
+        List<String> stars = List.of(record.get("Star1").trim(),record.get("Star2").trim(),record.get("Star3").trim(),record.get("Star4").trim());
 
         // Additional checks
         if(runtime <= 0) runtime = 0;
         if(rating < 0 || rating > 10) rating = (float) 0;
+        if(year > LocalDateTime.now().getYear()) year = 0;
 
-        return List.of(
-                record.get("Series_Title").trim(),
-                year,
-                runtime,
-                rating,
-                record.get("Director"),
-                List.of(record.get("Star1").trim(),record.get("Star2").trim(),record.get("Star3").trim(),record.get("Star4").trim())
-        );
+        return new Movie(title,year,runtime,rating,director,stars);
     }
 
-    public static Integer safeParseInt(String string) {
-        if (string.isEmpty()) {
+    private static Integer safeParseInt(String string) {
+        if (string.isEmpty())
             return 0;
-        }
+
         try {
             return Integer.parseInt(string.replace(",", "")); // This is in case it has commas like on gross
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException e){
             return 0;
         }
     }
 
-    public static Float safeParseFloat(String string) {
-        if (string.isEmpty()) {
+    private static Float safeParseFloat(String string) {
+        if (string.isEmpty())
             return (float) 0;
-        }
+
         try {
             return Float.parseFloat(string);
         } catch (NumberFormatException e) {

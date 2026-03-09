@@ -10,6 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 public class MovieCSVWriter {
@@ -27,23 +28,16 @@ public class MovieCSVWriter {
         * to the format handled by library.
          */
 
-        ArrayList<String> headers = new ArrayList<>();
-        for (Statistic stat : this.stats) {
-            headers.add(stat.description());
-        }
-        return headers.toArray(new String[0]); // Converts to array as Apache Commons CSV does not accept Iterable for headers.
+        // Converts to array as Apache Commons CSV does not accept Iterable for headers.
+        return this.stats.stream().map(Statistic::description).toArray(String[]::new);
     }
 
-    private ArrayList<String> getValues() {
+    private List<String> getValues() {
         /*
          * Extracts all the values from stats and generates a list in accordance
          * to the format handled by library.
          */
-        ArrayList<String> values = new ArrayList<>();
-        for (Statistic stat : this.stats) {
-            values.add(stat.value());
-        }
-        return values;
+        return this.stats.stream().map(Statistic::value).toList();
     }
 
     private boolean fileExists() {
@@ -66,7 +60,7 @@ public class MovieCSVWriter {
          */
 
         String[] headers = this.getHeaders();
-        ArrayList<String> values = this.getValues();
+        List<String> values = this.getValues();
 
         try (
             FileWriter writer = new FileWriter(this.output_path);
@@ -84,11 +78,8 @@ public class MovieCSVWriter {
             * When it writes the file the first time, it prints something like: "statistics written to /path/to/file".
             * When the file is overwritten it prints something like: "statistics overwritten onto /path/to/file".
              */
-            if (this.fileExists()) {
-                System.out.println("Statistics overwritten to path: " + this.output_path);
-            } else {
-                System.out.println("Statistics written to path: " + this.output_path);
-            }
+
+            System.out.println("Statistics "+ (this.fileExists()? "overwritten":"written") +"to path: "+this.output_path);
         }
     }
 

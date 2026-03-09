@@ -11,10 +11,8 @@ import java.util.Set;
 
 public class Main {
     public static void main(String[] args) {
-
         UserPreferences config = new UserPreferences();
         try {
-
             config.setInputOutputPaths();
             String input_path = config.getInput_path();
             String output_path = config.getOutput_path();
@@ -26,9 +24,9 @@ public class Main {
             DataBase.setDataBase(reader.parseMovieCSV());
             DataBase.totalMovies();
             DataBase.averageRunTime();
-            DataBase.getActorActress(10);
-            DataBase.getProductiveYear(10);
-            DataBase.getDirector(10);
+            DataBase.getActorActress(1);
+            DataBase.getProductiveYear(1);
+            DataBase.getDirector(1);
 
             // Gets stats
             Set<Statistic> stats = DataBase.exportResults();

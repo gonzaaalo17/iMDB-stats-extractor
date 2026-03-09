@@ -38,7 +38,11 @@ public class DataBase {
     }
 
     public static Statistic averageRunTime(){
-        return statManager("Average RunTime", movies.stream().mapToInt(Movie::runtime).average().orElse(0) + " min");
+        return statManager("Average RunTime", movies.stream()
+                .filter(movie -> movie.runtime() > 0)
+                .mapToInt(Movie::runtime)
+                .average()
+                .orElse(0) + " min");
     }
 
     // The following classes have been programmed to ensure that not only
@@ -58,11 +62,12 @@ public class DataBase {
                 .findFirst()
                 .orElse("Sconosciuto");
 
-        return statManager("Most present actor/actress", value);
+        return statManager("#"+index+" Most present actor/actress", value);
     }
 
     public static Statistic getProductiveYear(int index){
         Map<Integer, Long> counts = movies.stream()
+                .filter(movie -> movie.released_Year() > 0)
                 .map(Movie::released_Year)
                 .collect(Collectors.groupingBy(s -> s, Collectors.counting()));
 
@@ -75,7 +80,7 @@ public class DataBase {
                 .findFirst()
                 .orElse("Sconosciuto");
 
-        return statManager("Most productive year", value);
+        return statManager("#"+index+" Most productive year", value);
     }
 
     public static Statistic getDirector(int index){
@@ -91,7 +96,7 @@ public class DataBase {
                 .findFirst()
                 .orElse("Sconosciuto");
 
-        return statManager("Greatest director", value);
+        return statManager("#"+index+" Greatest director", value);
     }
 
     // method that create a Statistic objet adding it to the results List

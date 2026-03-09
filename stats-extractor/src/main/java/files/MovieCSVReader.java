@@ -54,10 +54,9 @@ public class MovieCSVReader {
             validator.validateColumns();
 
             // Iterates through records and fills class movie
-            for (CSVRecord record : reader) {
-                List<Object> saneRecord = validator.checkSanity(record);
-                data.add(Movie.createFromCsv(saneRecord)); // Adds object to Movie list
-            }
+            for (CSVRecord record : reader)
+                data.add(validator.checkSanity(record)); // Adds object to Movie list
+
         }
 
         return data;
